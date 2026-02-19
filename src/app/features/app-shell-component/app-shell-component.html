@@ -1,0 +1,65 @@
+<div class="app-container" [class.sidebar-collapsed]="!navService.isSidebarOpen()">
+  
+  <aside class="sidebar bg-dark text-white shadow">
+    <div class="sidebar-header p-4 d-flex align-items-center">
+      <div class="logo-box bg-primary rounded-3 me-2">
+        <i class="bi bi-mortarboard-fill p-2"></i>
+      </div>
+      <h5 class="mb-0 fw-bold logo-text">LMS Pro</h5>
+    </div>
+
+    <nav class="nav flex-column px-2 py-4">
+      <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">
+        <i class="bi bi-grid-1x2-fill me-3"></i> <span>Dashboard</span>
+      </a>
+      <a class="nav-link" routerLink="/courses" routerLinkActive="active">
+        <i class="bi bi-play-btn-fill me-3"></i> <span>My Learning</span>
+      </a>
+      <a class="nav-link" routerLink="/analytics" routerLinkActive="active">
+        <i class="bi bi-bar-chart-fill me-3"></i> <span>Analytics</span>
+      </a>
+      <a class="nav-link" routerLink="/creater" routerLinkActive="active">
+        <i class="bi bi-person-fill me-3"></i> <span>Creater</span>
+      </a>
+      <hr class="mx-3 opacity-10">
+      <a class="nav-link" routerLink="/settings">
+        <i class="bi bi-gear-fill me-3"></i> <span>Settings</span>
+      </a>
+    </nav>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="navbar navbar-expand bg-white border-bottom px-4 sticky-top">
+      <button class="btn btn-link text-dark p-0 me-3" (click)="navService.toggleSidebar()">
+        <i class="bi bi-list h4 mb-0"></i>
+      </button>
+
+      <form class="d-none d-md-flex ms-2 w-25">
+        <input class="form-control form-control-sm bg-light border-0" type="search" placeholder="Search for courses...">
+      </form>
+
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item me-3">
+          <i class="bi bi-bell text-muted cursor-pointer"></i>
+        </li>
+        <li class="nav-item">
+          <div class="d-flex align-items-center">
+            <img src="https://i.pravatar.cc/150?u=alex" class="rounded-circle me-2" width="32" height="32">
+            <span class="small fw-medium d-none d-sm-inline">Alex Rivers</span>
+          </div>
+        </li>
+      </ul>
+    </header>
+
+    <main class="content-area">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+
+  <nav class="mobile-nav d-md-none bg-white border-top shadow-lg">
+    <a routerLink="/dashboard" routerLinkActive="active-mobile"><i class="bi bi-grid"></i></a>
+    <a routerLink="/courses" routerLinkActive="active-mobile"><i class="bi bi-play-btn"></i></a>
+    <a routerLink="/analytics" routerLinkActive="active-mobile"><i class="bi bi-bar-chart"></i></a>
+    <a routerLink="/creater" routerLinkActive="active-mobile"><i class="bi bi-person"></i></a>
+  </nav>
+</div>

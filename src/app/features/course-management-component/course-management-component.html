@@ -1,0 +1,97 @@
+<div class="container-fluid py-4">
+  <div class="row g-4">
+    
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+          <h5 class="fw-bold mb-3">My Courses</h5>
+          <div class="input-group mb-3">
+            <span class="input-group-text bg-light border-0"><i class="bi bi-search"></i></span>
+            <input type="text" class="form-control bg-light border-0" 
+                   placeholder="Search courses..." 
+                   (input)="updateSearch($event)">
+          </div>
+          
+          <div class="list-group list-group-flush overflow-auto" style="max-height: 70vh;">
+            @for (course of courses(); track course.id) {
+              <button class="list-group-item list-group-item-action border-0 rounded-3 mb-2 p-3"
+                      [class.active-course]="selectedCourse()?.id === course.id"
+                      (click)="selectCourse(course.id)">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <span class="badge bg-primary-subtle text-primary mb-1">{{ course.category }}</span>
+                    <h6 class="mb-1 fw-bold">{{ course.title }}</h6>
+                    <small class="text-muted">{{ course.instructor }}</small>
+                  </div>
+                  @if (course.progress > 0) {
+                    <span class="badge rounded-pill bg-success">{{ course.progress }}%</span>
+                  }
+                </div>
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-8">
+      @if (selectedCourse(); as course) {
+        <div class="card border-0 shadow-sm overflow-hidden">
+          <div class="ratio ratio-16x9 bg-dark d-flex align-items-center justify-content-center text-white">
+             <div class="text-center">
+                <i class="bi bi-play-circle-fill display-1 opacity-50"></i>
+                <p class="mt-2">Module 1: {{ course.lessons[0].title }}</p>
+             </div>
+          </div>
+
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h2 class="h4 fw-bold mb-0">{{ course.title }}</h2>
+              <button class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-bookmark-plus"></i> Bookmark
+              </button>
+            </div>
+
+            <div class="mb-4">
+              <div class="d-flex justify-content-between mb-1">
+                <small class="fw-bold">Overall Progress</small>
+                <small>{{ course.progress }}% Complete</small>
+              </div>
+              <div class="progress" style="height: 8px;">
+                <div class="progress-bar bg-primary" [style.width.%]="course.progress"></div>
+              </div>
+            </div>
+
+            <ul class="nav nav-tabs border-0 mb-3" role="tablist">
+              <li class="nav-item"><a class="nav-link active border-0 fw-bold" href="#">Syllabus</a></li>
+              <li class="nav-item"><a class="nav-link border-0 text-muted" href="#">Description</a></li>
+            </ul>
+
+            <div class="list-group list-group-flush">
+              @for (lesson of course.lessons; track lesson.id) {
+                <div class="list-group-item d-flex align-items-center justify-content-between px-0 py-3 border-light">
+                  <div class="d-flex align-items-center gap-3">
+                    <i class="bi" [ngClass]="lesson.completed ? 'bi-check-circle-fill text-success' : 'bi-circle text-muted'"></i>
+                    <div>
+                      <div class="fw-medium">{{ lesson.title }}</div>
+                      <small class="text-muted">{{ lesson.duration }}</small>
+                    </div>
+                  </div>
+                  @if (!lesson.completed) {
+                    <button class="btn btn-sm btn-light text-primary fw-bold">Resume</button>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      } @else {
+        <div class="card border-0 shadow-sm p-5 text-center">
+          <i class="bi bi-mortarboard display-4 text-muted mb-3"></i>
+          <h5>Select a course to start learning</h5>
+        </div>
+      }
+    </div>
+
+  </div>
+</div>

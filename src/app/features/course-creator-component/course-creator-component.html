@@ -1,0 +1,80 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <form [formGroup]="courseForm" (ngSubmit)="onSubmit()">
+        
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-body p-4">
+            <h4 class="fw-bold mb-4">Create New Course</h4>
+            
+            <div class="form-floating mb-3">
+              <input type="text" class="form-control border-0 bg-light" id="title" 
+                     formControlName="title" placeholder="Course Title">
+              <label for="title">Course Title</label>
+              @if (courseForm.get('title')?.invalid && courseForm.get('title')?.touched) {
+                <small class="text-danger">Title must be at least 5 characters.</small>
+              }
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="small fw-bold text-muted mb-1">Category</label>
+                <select class="form-select border-0 bg-light" formControlName="category">
+                  <option>Development</option>
+                  <option>Design</option>
+                  <option>Business</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 fw-bold">Curriculum</h5>
+            <button type="button" class="btn btn-sm btn-primary" (click)="addLesson()">
+              <i class="bi bi-plus-lg me-1"></i> Add Lesson
+            </button>
+          </div>
+          
+          <div class="card-body p-4" formArrayName="lessons">
+            @for (lesson of lessons.controls; track $index) {
+              <div [formGroupName]="$index" class="row g-2 mb-3 align-items-end animate-fade-in">
+                <div class="col">
+                  <label class="small text-muted">Lesson {{ $index + 1 }} Title</label>
+                  <input type="text" class="form-control border-0 bg-light" formControlName="title">
+                </div>
+                <div class="col-md-3">
+                  <label class="small text-muted">Duration</label>
+                  <input type="text" class="form-control border-0 bg-light" formControlName="duration">
+                </div>
+                <div class="col-auto">
+                  <button type="button" class="btn btn-outline-danger border-0" (click)="removeLesson($index)">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </div>
+              </div>
+            } @empty {
+              <div class="text-center py-4 text-muted border border-dashed rounded">
+                No lessons added yet. Click "Add Lesson" to start building your syllabus.
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="d-flex gap-3 justify-content-end">
+          <button type="button" class="btn btn-light px-4">Save Draft</button>
+          <button type="submit" class="btn btn-primary px-4" 
+                  [disabled]="courseForm.invalid || isSaving()">
+            @if (isSaving()) {
+              <span class="spinner-border spinner-border-sm me-2"></span> Publishing...
+            } @else {
+              Publish Course
+            }
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

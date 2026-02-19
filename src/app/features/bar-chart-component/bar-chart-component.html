@@ -1,0 +1,15 @@
+<svg viewBox="0 0 400 200" class="w-100 h-auto">
+      @for (item of data(); track $index) {
+        <rect 
+          [attr.x]="$index * (400 / data().length) + 5" 
+          [attr.y]="200 - (item.value / maxValue() * 180)"
+          [attr.width]="(400 / data().length) - 10"
+          [attr.height]="(item.value / maxValue() * 180)"
+          fill="#0d6efd" rx="4" />
+        <text 
+          [attr.x]="$index * (400 / data().length) + (200 / data().length)" 
+          y="195" text-anchor="middle" font-size="10" fill="#6c757d">
+          {{ item.label }}
+        </text>
+      }
+    </svg>

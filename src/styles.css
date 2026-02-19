@@ -1,1 +1,50 @@
-/* You can add global styles to this file, and also import other style files */
+.active-course {
+  background-color: #e7f1ff !important;
+  border-left: 4px solid #0d6efd !important;
+}
+
+.nav-link.active {
+  color: #0d6efd !important;
+  background: transparent !important;
+  border-bottom: 3px solid #0d6efd !important;
+}
+
+.ratio-16x9 {
+  background: linear-gradient(45deg, #1a1a1a, #333);
+}
+
+.btn-light {
+  background-color: #f8f9fa;
+  border: none;
+}
+
+.progress-ring-circle {
+  transition: stroke-dashoffset 0.5s ease-in-out;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+.deadline-date {
+  min-width: 50px;
+}
+
+.badge-wrapper {
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+
+.badge-wrapper:hover {
+  transform: scale(1.1);
+}
+
+.card {
+  border-radius: 1rem;
+}
+
+.bg-primary {
+  background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%) !important;
+}
